@@ -1,0 +1,63 @@
+.count-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-bottom: 1px solid #dfe3ef;
+  max-width: 100%;
+}
+.count-switch::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 50%;
+  height: 3px;
+  background: var(--color-primary);
+  border-radius: 4px;
+  transition: transform 0.24s cubic-bezier(0.22, 0.8, 0.28, 1);
+}
+.count-switch[data-second='true']::after {
+  transform: translateX(100%);
+}
+.count-switch button {
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: #616b84;
+  padding: 10px 12px 13px;
+  min-height: 46px;
+  font-weight: 600;
+  gap: 8px;
+  transition: color 0.18s;
+}
+.count-switch button:hover,
+.count-switch button[aria-pressed='true'] {
+  color: #5141d6;
+}
+.count-switch span {
+  min-width: 22px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  background: #e6e9f2;
+  color: #515b75;
+  font-size: 12px;
+  line-height: 18px;
+  transition:
+    color 0.18s,
+    background 0.18s;
+}
+.count-switch [aria-pressed='true'] span {
+  color: white;
+  background: var(--color-primary);
+}
+@media (max-width: 480px) {
+  .count-switch {
+    width: 100%;
+  }
+  .count-switch button {
+    padding-inline: 3px;
+  }
+  .count-switch + .new-product {
+    width: 100%;
+  }
+}

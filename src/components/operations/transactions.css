@@ -1,0 +1,152 @@
+.transaction {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  justify-content: stretch;
+  text-align: left;
+  width: 100%;
+  gap: 14px;
+  padding: 15px 12px;
+  border: 1px solid #e9ebf4;
+  margin-top: 10px;
+  border-radius: 14px;
+  transition:
+    background 0.18s,
+    border-color 0.18s,
+    box-shadow 0.18s;
+}
+.transaction:hover,
+.transaction:focus-visible {
+  background: #fafaff;
+  border-color: #d4cefc;
+  box-shadow: 0 3px 12px #6151ea0d;
+}
+.transaction > svg {
+  color: #9096ac;
+  transition: transform 0.2s;
+}
+.transaction:hover > svg {
+  transform: translateX(3px);
+  color: #6151ea;
+}
+.tx-icon,
+.tx-tag {
+  background: #e7f7f2;
+  color: #087663;
+}
+[data-market='Ozon'] {
+  background: #eaf2ff;
+  color: #1359cb;
+}
+[data-market='WB'] {
+  background: #f9eaff;
+  color: #9627aa;
+}
+.tx-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+}
+.tx-tag {
+  display: inline-block;
+  padding: 2px 7px;
+  font-weight: 600;
+  font-size: 11px;
+  margin-left: 8px;
+  border-radius: 6px;
+}
+.tx-info small {
+  margin-top: 4px;
+}
+.tx-result {
+  text-align: right;
+}
+.tx-result strong {
+  font-size: 16px;
+}
+.result {
+  color: #008066;
+}
+.result[data-loss='true'] {
+  color: #ba304d;
+}
+.breakdown {
+  padding: 22px;
+  overflow-wrap: anywhere;
+}
+.tx-hero {
+  padding: 19px;
+  border-radius: 16px;
+  background: linear-gradient(115deg, #efedff, #f6f6fd);
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: #5247a4;
+}
+.tx-hero small {
+  margin-top: 20px;
+  color: #5a6182;
+}
+.tx-total {
+  font-size: clamp(24px, 7vw, 32px);
+  font-weight: 750;
+  color: #201c48;
+  letter-spacing: -0.04em;
+}
+.breakdown h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 16px;
+  margin: 18px 0 6px;
+}
+.breakdown h3 svg {
+  color: #6953eb;
+}
+.tx-fees {
+  background: #f6f7fb;
+  padding: 6px 14px;
+  border-radius: 12px;
+}
+.tx-fees > div {
+  padding: 5px 0;
+  font-size: 13px;
+}
+.tx-fees strong {
+  font-weight: 500;
+}
+.tx-sum {
+  margin-top: 12px;
+  border-top: 1px dashed #d5d8e9;
+}
+@media (max-width: 550px) {
+  .transaction {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 12px;
+  }
+  .tx-icon {
+    display: none;
+  }
+  .tx-info {
+    grid-column: 1;
+  }
+  .transaction > svg {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .tx-result {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+  }
+  .breakdown {
+    padding: 16px;
+  }
+  .tx-hero {
+    padding: 14px;
+  }
+}

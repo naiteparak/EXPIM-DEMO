@@ -1,0 +1,55 @@
+{
+  "name": "expim",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "npm run build && tsx src/server/index.ts --demo",
+    "start": "npm run build && tsx src/server/index.ts",
+    "test": "vitest run",
+    "dev": "tsx watch src/server/index.ts --dev",
+    "build": "tsc --noEmit && vite build",
+    "format": "prettier --write .",
+    "check": "prettier --check . && npm run lint && tsc --noEmit",
+    "lint": "eslint src"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.9",
+    "better-sqlite3": "^12.11.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "dinero.js": "^2.0.2",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "lucide-react": "1.16.0",
+    "radix-ui": "^1.9.1",
+    "react": "19.2.6",
+    "react-day-picker": "^9.14.0",
+    "react-dom": "19.2.6",
+    "react-is": "19.2.6",
+    "recharts": "3.6.0",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "3.10.3",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "5.9",
+    "typescript-eslint": "^8.77.0",
+    "vite": "7.3.6",
+    "vitest": "^4.1.12"
+  }
+}
